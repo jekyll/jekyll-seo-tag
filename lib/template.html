@@ -124,8 +124,10 @@
   <meta name="google-site-verification" content="{{ site.google_site_verification | escape_once }}" />
 {% endif %}
 
+{% if seo_tag.json_ld %}
 <script type="application/ld+json">
   {{ seo_tag.json_ld | jsonify | seo_json_escape }}
 </script>
+{% endif %}
 
 <!-- End Jekyll SEO tag -->
