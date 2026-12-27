@@ -124,6 +124,8 @@ The following options can be set for any particular page. While the default opti
   * `date_modified` - Manually specify the `dateModified` field in the JSON-LD output to override Jekyll's own `dateModified`.
   This field will take **first priority** for the `dateModified` JSON-LD output and the article modification time for Open Graph (`article:modified_time`). This is useful when the file timestamp does not match the true time that the content was modified. A user may also install [Last Modified At](https://github.com/gjtorikian/jekyll-last-modified-at) which will offer an alternative way of providing for the `dateModified` field.
 
+Documents in custom collections default to `WebPage` in JSON-LD and `website` in Open Graph, even when Jekyll supplies a date. Set `seo.type: BlogPosting` in the document's front matter or collection defaults to use article metadata for a dated collection document. Use `seo.type: WebPage` to select `website` in Open Graph for a dated page.
+
 ### Customizing image output
 
 For most users, setting `image: [path-to-image]` on a per-page basis should be enough. If you need more control over how images are represented, the `image` property can also be an object, with the following options:

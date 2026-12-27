@@ -143,12 +143,19 @@ module Jekyll
             page_seo["type"]
           elsif homepage_or_about?
             "WebSite"
-          elsif page["date"]
+          elsif page["date"] && post_or_page?
             "BlogPosting"
           else
             "WebPage"
           end
         end
+      end
+
+      def article?
+        return false unless date_published
+        return false if %w(WebPage WebSite).include?(page_seo["type"])
+
+        post_or_page? || !!page_seo["type"]
       end
 
       def links
@@ -196,6 +203,10 @@ module Jekyll
       end
 
       private
+
+      def post_or_page?
+        !page["collection"] || page["collection"] == "posts"
+      end
 
       def filters
         @filters ||= Jekyll::SeoTag::Filters.new(@context)

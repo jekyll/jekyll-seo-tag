@@ -42,7 +42,7 @@
   {% endif %}
 {% endif %}
 
-{% if seo_tag.date_published %}
+{% if seo_tag.article? %}
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="{{ seo_tag.date_published | date_to_xmlschema }}" />
   {% if seo_tag.date_modified %}

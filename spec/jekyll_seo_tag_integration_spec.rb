@@ -367,6 +367,42 @@ RSpec.describe Jekyll::SeoTag do
     end
   end
 
+  context "non-post collection documents" do
+    let(:site) { make_site("collections" => { "games" => { "output" => true } }) }
+    let(:page) do
+      document = Jekyll::Document.new(File.join(source_dir, "_games", "example.md"),
+                                      :site => site, :collection => site.collections["games"])
+      document.date
+      document
+    end
+
+    it "does not classify an automatically dated document as an article" do
+      expect(page.to_liquid["date"]).not_to be_nil
+      expect(output).to include('<meta property="og:type" content="website" />')
+      expect(output).not_to include('property="article:published_time"')
+      expect(json_data["@type"]).to eql("WebPage")
+    end
+
+    context "with an explicit BlogPosting type" do
+      before { page.data["seo"] = { "type" => "BlogPosting" } }
+
+      it "allows the collection document to be treated as an article" do
+        expect(output).to include('<meta property="og:type" content="article" />')
+        expect(json_data["@type"]).to eql("BlogPosting")
+      end
+    end
+  end
+
+  context "a dated page explicitly marked as a WebPage" do
+    let(:page) { make_page("date" => "2017-01-01", "seo" => { "type" => "WebPage" }) }
+
+    it "does not emit article metadata" do
+      expect(output).to include('<meta property="og:type" content="website" />')
+      expect(output).not_to include('property="article:published_time"')
+      expect(json_data["@type"]).to eql("WebPage")
+    end
+  end
+
   context "facebook" do
     let(:site_facebook) do
       {
