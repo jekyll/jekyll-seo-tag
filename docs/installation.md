@@ -22,3 +22,7 @@ If you are using a Jekyll version less than `3.5.0`, use the `gems` key instead 
   {% seo %}
   ```
 <!-- {% endraw %} -->
+
+<!-- {% raw %} -->
+Jekyll SEO Tag generates a `<title>` by default. To avoid duplicate titles, remove any existing `<title>` from your layout or head include. To keep a custom title, use `{% seo title=false %}` instead of `{% seo %}`.
+<!-- {% endraw %} -->
